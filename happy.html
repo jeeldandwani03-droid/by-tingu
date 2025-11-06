@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Letter for Kishu 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* --- Reset & body --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to bottom, #ffe0f0, #ffd1e8);
+    overflow: hidden;
+    font-family: 'Patrick Hand', cursive;
+    position: relative;
+}
+
+/* --- Sparkles & glow --- */
+.sparkle, .glow {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation-iteration-count: infinite;
+}
+.sparkle {
+    width: 4px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.8);
+    animation: sparkleAnim 4s linear infinite;
+}
+.glow {
+    width: 15px;
+    height: 15px;
+    background: rgba(255,182,193,0.4);
+    animation: glowAnim 6s ease-in-out infinite alternate;
+}
+@keyframes sparkleAnim {
+    0%,100% { transform: translateY(0) scale(1); opacity:0.7; }
+    50% { transform: translateY(-15px) scale(1.5); opacity:1; }
+}
+@keyframes glowAnim {
+    0% { transform: translateY(0) scale(1);}
+    50% { transform: translateY(-20px) scale(1.3);}
+    100% { transform: translateY(0) scale(1);}
+}
+
+/* --- Center container --- */
+.center-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+}
+
+/* --- Gift Box --- */
+.gift-box {
+    width: 25vw;
+    max-width: 150px;
+    min-width: 100px;
+    aspect-ratio: 1/1;
+    background: #ffb6c1;
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 0 20px rgba(255, 182, 193, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.gift-bottom, .gift-lid {
+    position: absolute;
+    width: 100%;
+    height: 50%;
+    background: #ffb6c1;
+    border-radius: 12px;
+    left: 0;
+}
+.gift-lid {
+    top: 0;
+    transform-origin: bottom center;
+    z-index: 2;
+    transition: transform 0.8s ease;
+}
+.gift-bottom {
+    bottom: 0;
+    z-index: 1;
+}
+
+/* Lid lifted class */
+.open-lid {
+    transform: rotateX(-120deg) translateY(-40%);
+}
+
+/* Bow and heart tag */
+.bow {
+    position: absolute;
+    top: -15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50%;
+    height: 25%;
+    background: #ffc0cb;
+    border-radius: 25px 25px 0 0;
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    box-shadow: 0 0 10px rgba(255, 182, 193, 0.7);
+    z-index: 3;
+}
+.heart-tag {
+    position: absolute;
+    bottom: -15%;
+    right: -10%;
+    font-size: 1.5em;
+    z-index: 3;
+}
+
+.tap-text {
+    margin-top: 1rem;
+    font-size: 1.3em;
+    color: #ff6fa3;
+    animation: floatText 2s infinite;
+    text-align: center;
+}
+@keyframes floatText {
+    0%,100% { transform: translateY(0);}
+    50% { transform: translateY(-5px);}
+}
+
+/* --- Letter --- */
+.letter {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 80%;
+    max-width: 400px;
+    max-height: 60vh;
+    overflow-y: auto;
+    background: #fff0f5;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 0 35px rgba(255,182,193,0.6);
+    font-size: 1.2em;
+    color: #d6336c;
+    text-align: left;
+    line-height: 1.5em;
+    z-index: 20;
+    transition: transform 0.8s ease, opacity 0.8s ease;
+}
+.letter.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    font-size: 1em;
+    animation: floatHeart 5s linear infinite;
+    opacity: 0.7;
+}
+@keyframes floatHeart {
+    0% { transform: translateY(0) rotate(0deg); opacity:0.7;}
+    50% { opacity:1;}
+    100% { transform: translateY(-500px) rotate(360deg); opacity:0;}
+}
+
+/* Confetti */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: confettiFall 2s forwards;
+}
+@keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg);}
+    100% { transform: translateY(-250px) rotate(720deg); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- Sparkles & Glow -->
+<div id="sparkles"></div>
+<div id="glows"></div>
+
+<!-- Centered Gift -->
+<div class="center-container" id="gift">
+    <div class="gift-box">
+        <div class="gift-lid"></div>
+        <div class="gift-bottom"></div>
+        <div class="bow"></div>
+        <div class="heart-tag">💖</div>
+    </div>
+    <div class="tap-text">Tap to open 🎁</div>
+</div>
+
+<!-- Letter -->
+<div class="letter" id="letter">
+hey my baby kishu💕<br>
+you really scanned a qr code for this? 😋<br>
+wow… that officially makes you the bravest and cutest human ever in my book 🏆<br>
+i swear, if i had a crown, you’d be wearing it right now 👑<br><br>
+i just wanted to share a little piece of my heart here with you 💌<br><br>
+i love how you feed me like i’ll forget to eat otherwise 🙈<br>
+how you care for me like i’m your tiny chaos to protect<br>
+i feel so much peace around you — like everything quiets down<br><br>
+i can be silly or dramatic, and you still find it cute<br>
+(ik that you’re smiling like crazy rn 😏)<br><br>
+you’ve seen me at my calm and at my storm<br>
+and somehow you still choose to hold me tighter every time 🤗<br><br>
+i love the way you look at me like i’m the only one in the world<br>
+the way you listen, even when i’m talking nonsense<br>
+the way your voice makes all the noise in my head quiet down<br><br>
+you make the simplest moments feel magical<br>
+late-night talks, random memes, your sleepy “goodnight”<br>
+your “eat properly” texts, and even your silly little habits<br><br>
+you make my heart feel like home<br>
+no matter how chaotic my day gets,<br>
+one message from you, one look from you, and everything feels lighter 💞<br><br>
+you make me want to be softer, kinder, and braver<br>
+because you already are all those things with me<br><br>
+thank you for being my calm, my home, my safe space<br>
+my constant in every version of me<br><br>
+i don’t say it enough<br>
+but i’m really, truly lucky i get to love you 💌<br><br>
+yours, tingu 😛💗
+</div>
+
+<!-- Background Music -->
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Sparkles
+for(let i=0;i<60;i++){
+    let sparkle = document.createElement('div');
+    sparkle.className = 'sparkle';
+    sparkle.style.top = Math.random()*100 + '%';
+    sparkle.style.left = Math.random()*100 + '%';
+    sparkle.style.width = sparkle.style.height = (3+Math.random()*4)+'px';
+    document.body.appendChild(sparkle);
+}
+// Glow lights
+for(let i=0;i<20;i++){
+    let glow = document.createElement('div');
+    glow.className = 'glow';
+    glow.style.top = Math.random()*100 + '%';
+    glow.style.left = Math.random()*100 + '%';
+    glow.style.width = glow.style.height = (10+Math.random()*10)+'px';
+    document.body.appendChild(glow);
+}
+
+// Gift lid open
+const gift = document.getElementById('gift');
+const lid = document.querySelector('.gift-lid');
+const letter = document.getElementById('letter');
+
+gift.addEventListener('click', () => {
+    lid.classList.add('open-lid'); // animate lid
+    createHearts();
+    createConfetti();
+    setTimeout(() => {
+        letter.classList.add('show'); // show letter after lid opens
+    }, 800);
+});
+
+// Floating hearts
+function createHearts() {
+    for(let i=0;i<25;i++){
+        let heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.style.left = Math.random()*90 + '%';
+        heart.style.fontSize = (15+Math.random()*15)+'px';
+        heart.textContent = '💖';
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),5000);
+    }
+}
+
+// Confetti hearts
+function createConfetti() {
+    for(let i=0;i<35;i++){
+        let conf = document.createElement('div');
+        conf.className = 'confetti';
+        conf.style.left = Math.random()*80 + '%';
+        conf.style.background = ['#ff6fa3','#ffc0cb','#ffb6c1','#ffd1e8'][Math.floor(Math.random()*4)];
+        document.body.appendChild(conf);
+        setTimeout(()=>conf.remove(),2000);
+    }
+}
+</script>
+</body>
+</html>
